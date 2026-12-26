@@ -1,6 +1,6 @@
 /* sw.js — IronLog Service Worker (положи рядом с index.html, имя файла ровно sw.js) */
 'use strict';
-const CACHE = 'ironlog-v23';
+const CACHE = 'ironlog-v24';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', event => {
