@@ -1,6 +1,6 @@
-/* sw.js — IronLog Service Worker (положи рядом с index.html) */
+/* sw.js — IronLog Service Worker (положи рядом с index.html, имя файла ровно sw.js) */
 'use strict';
-const CACHE = 'ironlog-v22';
+const CACHE = 'ironlog-v23';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', event => {
@@ -23,7 +23,7 @@ self.addEventListener('message', event => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
-/* Network First: при сети берём свежее и обновляем кэш, без сети — мгновенно из кэша */
+/* Network First: при сети — свежая версия и обновление кэша, без сети — мгновенно из кэша */
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -33,7 +33,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const res = await fetch(req);
+      const res = await fetch(req, { cache: 'no-cache' });
       if (res && res.ok) {
         cache.put(req, res.clone());
         if (req.mode === 'navigate') cache.put('./index.html', res.clone());
